@@ -156,7 +156,7 @@ with tab1:
         )
 
 # ---------------------------------------------------------
-# TAB 2 : NETTOYAGE DES DONNÉES (FILTRÉ)
+# TAB 2 : NETTOYAGE DES DONNÉES
 # ---------------------------------------------------------
 with tab2:
     st.header("Étape de Nettoyage & Données Filtrées")
@@ -190,8 +190,9 @@ with tab2:
         # Affichage du tableau filtré permanent
         st.dataframe(df_affichage)
 
-        # Bouton de téléchargement du dataset propre
-        csv_clean = df_clean.to_csv(index=False).encode('utf-8')
+        # Bouton de téléchargement
+        csv_clean = df_affichage.to_csv(index=False).encode('utf-8')
+
         st.download_button(
             label="Télécharger le dataset nettoyé (CSV)",
             data=csv_clean,
@@ -202,7 +203,7 @@ with tab2:
         st.info("Veuillez d'abord lancer le traitement depuis l'onglet 'Scraping & Données'.")
 
 # ---------------------------------------------------------
-# TAB 3 : VISUALISATIONS GRAPHIQUES
+# TAB 3 : VISUALISATIONS
 # ---------------------------------------------------------
 with tab3:
     st.header("Analyses Graphiques des Biens")
